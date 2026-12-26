@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantCare - Smart Plant Care Reminders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- Floating leaves background -->
+<div id="leaves-container"></div>
+
+<div id="net-banner" class="offline-bar hidden">You're offline. PlantCare needs a connection to sync your garden.</div>
+<div id="app" class="hidden">
+  <aside>
+    <a class="brand" href="#/today">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M12 22V11" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/><path d="M12 11C12 6 8.5 3 3.5 3c0 5.5 3.5 8 8.5 8z" fill="var(--green)"/><path d="M12 14c0-4 3-6.6 7.4-6.6 0 4.5-3 6.6-7.4 6.6z" fill="var(--green)" opacity=".65"/></svg>
+      <span>PlantCare</span>
+    </a>
+    <nav id="nav">
+      <a href="#/today" data-r="today"><i data-lucide="sun"></i><span class="nl">Today</span></a>
+      <a href="#/plants" data-r="plants"><i data-lucide="sprout"></i><span class="nl">My Plants</span></a>
+      <a href="#/watering" data-r="watering"><i data-lucide="droplets"></i><span class="nl">Watering</span></a>
+      <a href="#/sunlight" data-r="sunlight"><i data-lucide="sun-medium"></i><span class="nl">Sunlight</span></a>
+      <a href="#/chat" data-r="chat"><i data-lucide="bot"></i><span class="nl">AI Care</span></a>
+      <a href="#/tasks" data-r="tasks"><i data-lucide="clipboard-list"></i><span class="nl">Tasks</span></a>
+      <a href="#/calendar" data-r="calendar"><i data-lucide="calendar-days"></i><span class="nl">Calendar</span></a>
+      <a href="#/history" data-r="history"><i data-lucide="history"></i><span class="nl">History</span></a>
+      <a href="#/settings" data-r="settings"><i data-lucide="settings"></i><span class="nl">Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-tag">grow slowly, water kindly</div>
+      <button id="theme-btn" data-act="theme-toggle"><i data-lucide="moon"></i><span class="nl">Dark mode</span></button>
+      <button class="side-signout" data-act="sign-out"><i data-lucide="log-out"></i><span class="nl">Sign out</span></button>
+    </div>
+  </aside>
+  <main>
+    <div class="mhead">
+      <div class="mhead-brand">PlantCare</div>
+      <div class="bell-zone" id="bell-zone">
+        <button class="icon-btn" data-act="bell-toggle" aria-label="Alerts"><i data-lucide="bell"></i><span id="bell-badge" class="badge hidden"></span></button>
+        <div id="bell-panel"></div>
+      </div>
+      <button class="btn ghost sm" data-act="add-plant"><i data-lucide="sprout"></i><span>Add plant</span></button>
+      <button class="btn primary sm" data-act="add-schedule"><i data-lucide="plus"></i><span>New reminder</span></button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="toasts"></div>
+<div id="auth-root"></div>
+<div id="modal-root"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
