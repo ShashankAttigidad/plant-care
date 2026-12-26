@@ -1,0 +1,34 @@
+# Netlify configuration for PlantCare static SPA.
+# This is a static site with no build step — files are published as-is.
+
+[build]
+  publish = "."
+  command = ""
+
+# SPA fallback: any path that doesn't match a real file serves index.html.
+# The app uses hash-based routing (e.g. /#/plants), so the fragment never
+# reaches the server, but this keeps things robust for direct deep links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Cache static assets aggressively; HTML is revalidated each visit.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Basic security headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
